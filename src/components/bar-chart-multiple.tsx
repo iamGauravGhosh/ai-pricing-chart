@@ -86,11 +86,14 @@ export function ChartBarMultiple(props: ChartBarMultipleProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>AI Models - Input vs Output</CardTitle>
-        <CardDescription>Pricing data (per 1M tokens)</CardDescription>
+        <CardTitle className="text-lg sm:text-xl">AI Models - Input vs Output</CardTitle>
+        <CardDescription className="text-xs sm:text-sm">Pricing data (per 1M tokens)</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="h-[480px]">
+        <ChartContainer
+          config={chartConfig}
+          className="h-[420px] sm:h-[520px] lg:h-[640px]"
+        >
           <BarChart
             accessibilityLayer
             data={chartData}
@@ -116,9 +119,8 @@ export function ChartBarMultiple(props: ChartBarMultipleProps) {
             <ChartLegend
               verticalAlign="bottom"
               align="center"
-              className="my-8 py-8"
+              className="my-4 py-4 sm:my-6 sm:py-6 lg:my-8 lg:py-8"
               content={<ChartLegendContent />}
-              
             />
 
             {/* Always mount both Bars so layout (# series, widths) stays stable.
