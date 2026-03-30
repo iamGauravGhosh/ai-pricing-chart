@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -22,9 +22,7 @@ type ChartSettings = {
 }
 
 export function ChartSettings(props: {data: ModelData[], settings: ChartSettings, setSettings: (settings: ChartSettings) => void }) {
-  const [mounted, setMounted] = useState(false);
   const [modelFilter, setModelFilter] = useState("");
-  useEffect(() => setMounted(true), []);
 
   const filteredModels = useMemo(() => {
     if (!modelFilter.trim()) return props.data;
@@ -160,7 +158,7 @@ export function ChartSettings(props: {data: ModelData[], settings: ChartSettings
             </div>
             <ScrollArea className="h-[18rem] sm:h-[25rem] w-full">
               <div className="space-y-2 pr-2">
-                {mounted && filteredModels.map((model) => (
+                {filteredModels.map((model) => (
                   <div className="flex flex-row items-center gap-2" key={model.model}>
                     <Checkbox
                       id={model.model}
