@@ -1,71 +1,75 @@
-# AGENTS.md
+#  [AGENTS.md](http://AGENTS.md)
 
-## npm Commands
+## Commands
 
-Use only the npm scripts and commands defined for this project.
+- `npm run dev` — `next dev`
+- `npm run build` — `next build`
+- `npm run start` — `next start`
+- `npm run lint` — `eslint .`
 
-- `npm install` - install dependencies
-- `npm run dev` - start local development server (Next.js + Turbopack)
-- `npm run build` - create production build
-- `npm run start` - run production server
-- `npm run lint` - run ESLint checks
+### Do Not Run
 
-## Build
-
-- Primary build command: `npm run build`
-- Production start command (after build): `npm run start`
-
-## Do Not Run
-
-- Do not run undefined npm scripts (anything not listed in `package.json`).
-- Do not run destructive package operations without explicit approval, including:
-  - `npm audit fix --force`
-  - `npm update` (bulk dependency upgrades)
-  - `npm publish`
-- Do not run commands that alter lockfile/dependencies unless the task explicitly requires it.
+- `npm run start` without running `build` first
+- `npm run dev` if dev server is already running
+- `npm run build` — reserved for CI only
+- `git push --force` on any branch
+- Do not delete `package-lock.json`
 
 ## Architecture
 
-### Stack Overview
+- Next.js 16 App Router, single-route app (`src/app/page.tsx` is `/`)
+- `layout.tsx` = Server Component; `page.tsx` = `"use client"`
+- Static in-memory pricing data array — no API, no fetching
+- State: React hooks (`useState`/`useMemo`/`useEffect`) + localStorage with TTL helpers from `src/lib/utils.ts`
 
-- Framework: Next.js 15 (App Router)
-- Language: TypeScript (strict mode enabled)
-- UI: React 19 + shadcn/ui (Radix primitives)
-- Styling: Tailwind CSS v4
-- Charts: Recharts
-- Theme: `next-themes`
+## Stack Overview
 
-### Directory Structure
+- Next.js 16 / React 19 / TypeScript 5 (strict)
+- Tailwind CSS v4 — CSS-first config in `globals.css`, no `tailwind.config` file
+- shadcn/ui (New York style) + Radix UI primitives
+- Recharts (charts), lucide-react (icons), next-themes (theming)
+- Geist + Geist Mono fonts via `next/font/google`
 
-- `src/app/` - app entry, layout, global styles, page
-- `src/components/` - feature and shared components
-- `src/components/ui/` - reusable UI primitives
-- `src/lib/` - utilities and shared logic (e.g., quartile calculations)
-- `package.json` - scripts and dependency definitions
-- `components.json` - shadcn/ui configuration and aliases
+## Directory Structure
 
-### Key paterns
+```
+src/
+├── app/
+│   ├── globals.css        # Tailwind v4 entry, theme tokens, light/dark
+│   ├── layout.tsx         # Root layout, fonts, ThemeProvider, metadata
+│   └── page.tsx           # Home page (client component, chart + settings)
+├── components/
+│   ├── bar-chart-multiple.tsx   # Recharts bar chart with filtering
+│   ├── chart-settings.tsx       # Settings panel (price range, modes, checkboxes)
+│   ├── theme-provider.tsx       # next-themes wrapper
+│   ├── theme-toggle.tsx         # Theme dropdown
+│   └── ui/                      # shadcn primitives (button, card, chart, etc.)
+└── lib/
+    ├── utils.ts           # cn(), localStorage TTL helpers
+    └── quartiles.ts       # Quartile math for price bands
+```
 
-- Client-first main page (`"use client"`) with React state/hooks.
-- Chart data and settings are strongly typed.
-- UI settings are persisted using TTL-based local storage helpers.
-- Filtering logic combines model selection, display mode, and quartile price ranges.
-- Reusable UI components are composed from `src/components/ui/*`.
+## Key Patterns
 
-### Important Rules
+- `cn()` for class merging (clsx + tailwind-merge)
+- `cva` for component variants (buttons, toggles)
+- `@/*` path alias → `./src/*`
+- `"use client"` on any file using hooks or browser APIs
+- `data-slot` attribute on shadcn components
+- `ChartConfig` + `satisfies ChartConfig` for chart color definitions
+- localStorage access wrapped in try/catch with TTL via `getWithTTL`/`setWithTTL`
 
-- Keep TypeScript strict-safe; avoid `any`.
-- Follow existing import alias convention (`@/*`).
-- Maintain pricing unit consistency (`per 1M tokens`).
-- When adding settings, update:
-  - settings type definitions
-  - defaults
-  - persistence behavior
-- Prefer extending existing UI primitives before creating one-off components.
+## Important Rules
+
+- Keep strict TypeScript — do not loosen `tsconfig.json`
+- Use `@/` imports, not relative paths (exception: within `ui/` folder)
+- New UI primitives → `src/components/ui/`
+- Feature components → `src/components/`
+- Theme tokens live in `globals.css` under `:root` / `.dark` (oklch values)
+- Data is static in `page.tsx` — no external data fetching
+- Preserve `accessibilityLayer` on charts and `aria-*` attributes on controls
 
 ## Additional Information
 
-- If a plan markdown file is created, it must be placed in:
-  - `.agents/plans/`
-- Recommended naming format:
-  - `.agents/plans/<task-name>.md`
+- Plan markdown files must be placed in the `.agents/plans/` directory
+
