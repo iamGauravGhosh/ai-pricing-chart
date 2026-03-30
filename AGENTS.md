@@ -2,18 +2,18 @@
 
 ## Commands
 
-- `npm run dev` — `next dev`
-- `npm run build` — `next build`
-- `npm run start` — `next start`
-- `npm run lint` — `eslint .`
+- `pnpm dev` — `next dev`
+- `pnpm build` — `next build`
+- `pnpm start` — `next start`
+- `pnpm lint` — `eslint .`
 
 ### Do Not Run
 
-- `npm run start` without running `build` first
-- `npm run dev` if dev server is already running
-- `npm run build` — reserved for CI only
+- `pnpm start` without running `build` first
+- `pnpm dev` if dev server is already running
+- `pnpm build` — reserved for CI only
 - `git push --force` on any branch
-- Do not delete `package-lock.json`
+- Do not commit both `package-lock.json` and `pnpm-lock.yaml`
 
 ## Architecture
 
@@ -72,4 +72,3 @@ src/
 ## Additional Information
 
 - Plan markdown files must be placed in the `.agents/plans/` directory
-
